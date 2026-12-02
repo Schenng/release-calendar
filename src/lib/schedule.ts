@@ -12,7 +12,7 @@ const MS_PER_DAY = 86_400_000;
 const MONDAY = 1;
 const THURSDAY = 4;
 /** Days between filming and release-ready (edit lead time). */
-export const EDIT_LEAD_DAYS = 2;
+export const EDIT_LEAD_DAYS = 1;
 
 function toMs(d: Day): number {
   return Date.UTC(d.year, d.month - 1, d.day);

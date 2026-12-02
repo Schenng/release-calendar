@@ -82,7 +82,7 @@ describe("status", () => {
       releasesOut: 4,
       need: 3,
       daysLeft: 14,
-      filmBy: d(2026, 8, 25),
+      filmBy: d(2026, 8, 26),
     });
   });
 

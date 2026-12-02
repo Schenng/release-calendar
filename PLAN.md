@@ -24,8 +24,8 @@ For a clicked release date `D`:
 - `daysLeft` = days between today and `D`
 - If `deficit > 0` → behind by `deficit`; else ahead by `−deficit`.
 
-Refinement (uses the facts below): an episode takes ~1–2 days to edit after
-filming, so the *filming* deadline for release `D` is really `D − 2 days`. The
+Refinement (uses the facts below): an episode takes about a day to edit after
+filming, so the *filming* deadline for release `D` is `D − 1 day`. The
 "behind" message should count days to that deadline, not to `D` itself.
 
 ## MVP (v1) — ✅ complete
@@ -92,7 +92,7 @@ goes stale.
 ## v4 — Blackout dates
 - Mark days/ranges as **blackout** (vacation, busy); stored per user.
 - Calendar shows, for each release date, whether it's still reachable: are there
-  enough non-blackout filming days before its filming deadline (`D − 2 days`),
+  enough non-blackout filming days before its filming deadline (`D − 1 day`),
   assuming a typical shoot yields 1–2 episodes?
 - Warnings like (illustrative): *"To stay on schedule through your Dec 5–15
   vacation, you need 4 episodes banked by Dec 3."*
@@ -106,8 +106,8 @@ goes stale.
 ## Facts & decisions
 1. **Episodes per shoot day:** variable, 1–N (usually 1 or 2) — used by v4's
    reachability check.
-2. **Edit lead time:** ~1–2 days from filmed to release-ready — filming deadlines
-   sit ~2 days before the release they cover.
+2. **Edit lead time:** about 1 day from filmed to release-ready — filming deadlines
+   sit 1 day before the release they cover.
 3. **Storage:** none in v1 — the user enters the banked count each visit and the
    UI works from that input alone. Login (Supabase Auth) arrives in v2, auth
    only; episode persistence arrives in v3 for logged-in users (logged-out

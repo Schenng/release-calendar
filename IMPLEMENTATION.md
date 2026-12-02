@@ -37,7 +37,7 @@ timestamps — identical results in every timezone, immune to DST:
 - `releasesOut(today, target)` — slots from `nextRelease(today)` through
   `target`, inclusive; throws on non-release or non-future targets.
 - `status(banked, today, target)` → discriminated union:
-  - `behind`: `need`, `daysLeft`, and `filmBy = target − EDIT_LEAD_DAYS (2)`
+  - `behind`: `need`, `daysLeft`, and `filmBy = target − EDIT_LEAD_DAYS (1)`
   - `ahead`: `surplus`
   - `onSchedule` (exact zero deficit — its own state, not "ahead by 0")
 - Formatting helpers: `formatDay` ("Thursday, December 10"), `formatDayShort`
@@ -54,7 +54,7 @@ timestamps — identical results in every timezone, immune to DST:
    **StatusPanel**: date + verdict pill ("Film N more" / "Ahead by N" /
    "On schedule"), stat tiles (Releases out, Videos ready, and when behind:
    Still to film, plus a full-width Film-by tile), and a one-line footnote.
-   The film-by date subtracts the 2-day edit lead time.
+   The film-by date subtracts the 1-day edit lead time.
 
 ## Testing & verification
 - `npm test` — 18 Vitest cases over `schedule.ts`: slot counting from every
